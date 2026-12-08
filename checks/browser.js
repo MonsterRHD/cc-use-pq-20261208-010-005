@@ -19,7 +19,7 @@ function equals(actual,expected,message) {
   }
 }
 
-async function open(browser,server,spec,desk,errors) {
+export async function openPage(browser,server,spec,desk,errors) {
   const context = await browser.newContext({
     viewport:{width:spec.width,height:spec.height},serviceWorkers:'block',
   });
@@ -95,7 +95,7 @@ export async function perform(browser,directory,spec,number) {
   let deskFacts = null;
   let propagationMs = null;
   try {
-    const guest = await open(browser,server,spec,false,errors);
+    const guest = await openPage(browser,server,spec,false,errors);
     instances.push(guest);
     const program = server.board.snapshot();
     observed.browse = await browse(guest.page,program);
@@ -105,7 +105,7 @@ export async function perform(browser,directory,spec,number) {
       phases.push({name:'plan',begin:'plan-begin',end:'plan-ready'});
     }
     if (spec.kind === 'change') {
-      const desk = await open(browser,server,spec,true,errors);
+      const desk = await openPage(browser,server,spec,true,errors);
       instances.push(desk);
       const started = performance.now();
       await publish(desk.page);

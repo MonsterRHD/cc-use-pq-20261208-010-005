@@ -1,0 +1,1036 @@
+{
+  "schema": 1,
+  "kind": "group-swap-acceptance",
+  "at": "2026-12-08T21:53:32.492Z",
+  "build": {
+    "id": "d03a48c3d8df127ac12d03cc698fe2076662855b2141e27ae9f3d33c3dc75484",
+    "mode": "full",
+    "directory": "dist/group-full"
+  },
+  "flows": {
+    "swap-ok": {
+      "flow": "swap-ok",
+      "spec": {
+        "name": "group-swap-ok",
+        "width": 560,
+        "height": 900,
+        "latency": 30,
+        "kbps": 8000,
+        "cpu": 2
+      },
+      "checks": [
+        {
+          "name": "观众计划在交换前可行",
+          "pass": true,
+          "detail": {
+            "possible": "true",
+            "selected": "2",
+            "stopIds": [
+              "curator",
+              "hands"
+            ],
+            "stops": [
+              "09:30–10:12 交流展导览 · 交流展厅",
+              "10:50–12:15 抽纱刺绣现场实操 · 竞赛大厅"
+            ],
+            "issues": []
+          }
+        },
+        {
+          "name": "单独移动 tools 被拒绝",
+          "pass": true,
+          "detail": "同一场馆时段冲突：curator / tools"
+        },
+        {
+          "name": "单独移动 curator 被拒绝",
+          "pass": true,
+          "detail": "同一场馆时段冲突：curator / tools"
+        },
+        {
+          "name": "试探性单移没有抬升版本",
+          "pass": true,
+          "detail": 1
+        },
+        {
+          "name": "提交前预览判定整组可发布",
+          "pass": true,
+          "detail": "true"
+        },
+        {
+          "name": "预览列出本组两个占用时段",
+          "pass": true,
+          "detail": 2
+        },
+        {
+          "name": "公开卡片 curator 显示调整后位置时间",
+          "pass": true,
+          "detail": {
+            "actual": "10:30–11:06 · 演示庭院",
+            "expected": "10:30–11:06 · 演示庭院"
+          }
+        },
+        {
+          "name": "公开卡片 tools 显示调整后位置时间",
+          "pass": true,
+          "detail": {
+            "actual": "09:30–10:12 · 交流展厅",
+            "expected": "09:30–10:12 · 交流展厅"
+          }
+        },
+        {
+          "name": "观众计划按调整后顺序重判",
+          "pass": true,
+          "detail": [
+            "curator",
+            "hands"
+          ]
+        },
+        {
+          "name": "观众衔接按新位置时间判定为重叠",
+          "pass": true,
+          "detail": [
+            {
+              "code": "overlap",
+              "text": "抽纱刺绣现场实操 · 开始前上一场尚未结束预留 -16 分钟，步行需 8 分钟移出计划"
+            }
+          ]
+        },
+        {
+          "name": "公开页版本只前进到 2",
+          "pass": true,
+          "detail": "2"
+        },
+        {
+          "name": "组合通知同时列出两场与缘由",
+          "pass": true,
+          "detail": {
+            "items": [
+              "tools",
+              "curator"
+            ],
+            "reason": "工具演示与交流展导览互换场馆时段"
+          }
+        },
+        {
+          "name": "公开页面从未出现取消状态",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "没有半组更新（同一帧内两场都已是最终值）",
+          "pass": true,
+          "detail": [
+            [
+              {
+                "id": "tools",
+                "state": "scheduled",
+                "time": "09:30–10:12 · 交流展厅",
+                "cancelled": false,
+                "group": "g2"
+              },
+              {
+                "id": "curator",
+                "state": "scheduled",
+                "time": "10:30–11:06 · 演示庭院",
+                "cancelled": false,
+                "group": "g2"
+              },
+              {
+                "id": "hands",
+                "state": "scheduled",
+                "time": "10:50–12:15 · 竞赛大厅",
+                "cancelled": false,
+                "group": ""
+              },
+              {
+                "id": "patterns",
+                "state": "scheduled",
+                "time": "11:25–12:10 · 交流展厅",
+                "cancelled": false,
+                "group": ""
+              },
+              {
+                "id": "opening",
+                "state": "scheduled",
+                "time": "08:30–09:10 · 竞赛大厅",
+                "cancelled": false,
+                "group": ""
+              }
+            ]
+          ]
+        },
+        {
+          "name": "版本属性序列只经过 1 到 2",
+          "pass": true,
+          "detail": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "name": "重启+重连后取回同一组安排与原因",
+          "pass": true,
+          "detail": {
+            "pass": true,
+            "pageErrors": [],
+            "version": 2,
+            "groupReason": "工具演示与交流展导览互换场馆时段",
+            "replay": {
+              "id": 2,
+              "kind": "group",
+              "reason": "工具演示与交流展导览互换场馆时段",
+              "ids": [
+                "tools",
+                "curator"
+              ]
+            },
+            "noticeIncludesReason": true,
+            "slots": {
+              "tools": "09:30–10:12 · 交流展厅",
+              "curator": "10:30–11:06 · 演示庭院"
+            },
+            "requests": [
+              {
+                "path": "/",
+                "method": "GET",
+                "status": 200,
+                "bytes": 871,
+                "durationMs": 0
+              },
+              {
+                "path": "/festival.css",
+                "method": "GET",
+                "status": 200,
+                "bytes": 1144,
+                "durationMs": 1
+              },
+              {
+                "path": "/chunks/dashboard-59b2c258.js",
+                "method": "GET",
+                "status": 200,
+                "bytes": 9648,
+                "durationMs": 0
+              },
+              {
+                "path": "/api/program",
+                "method": "GET",
+                "status": 200,
+                "bytes": 2764,
+                "durationMs": 0
+              },
+              {
+                "path": "/favicon.ico",
+                "method": "GET",
+                "status": 204,
+                "bytes": 0,
+                "durationMs": 0
+              },
+              {
+                "path": "/api/live",
+                "method": "GET",
+                "status": null,
+                "bytes": null,
+                "durationMs": null
+              },
+              {
+                "path": "/api/live",
+                "method": "GET",
+                "status": null,
+                "bytes": null,
+                "durationMs": null
+              }
+            ],
+            "live": {
+              "connections": 2,
+              "snapshots": 0,
+              "replayed": 1,
+              "changes": 0
+            }
+          }
+        }
+      ],
+      "timing": {
+        "previewMs": 111,
+        "deskSubmitWallMs": 111,
+        "propagationMs": 117,
+        "api": [
+          {
+            "name": "api/group/preview",
+            "duration": 39.1,
+            "start": 361.3,
+            "transfer": 1635,
+            "encoded": 1335,
+            "decoded": 1335,
+            "status": 200
+          },
+          {
+            "name": "api/group",
+            "duration": 38,
+            "start": 464,
+            "transfer": 1584,
+            "encoded": 1284,
+            "decoded": 1284,
+            "status": 200
+          }
+        ]
+      },
+      "requests": [
+        {
+          "path": "/",
+          "method": "GET",
+          "status": 200,
+          "bytes": 871,
+          "durationMs": 1
+        },
+        {
+          "path": "/festival.css",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1144,
+          "durationMs": 0
+        },
+        {
+          "path": "/chunks/dashboard-59b2c258.js",
+          "method": "GET",
+          "status": 200,
+          "bytes": 9648,
+          "durationMs": 0
+        },
+        {
+          "path": "/api/program",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1358,
+          "durationMs": 0
+        },
+        {
+          "path": "/favicon.ico",
+          "method": "GET",
+          "status": 204,
+          "bytes": 0,
+          "durationMs": 1
+        },
+        {
+          "path": "/api/live",
+          "method": "GET",
+          "status": null,
+          "bytes": null,
+          "durationMs": null
+        },
+        {
+          "path": "/api/change",
+          "method": "POST",
+          "status": 422,
+          "bytes": 54,
+          "durationMs": 6
+        },
+        {
+          "path": "/api/change",
+          "method": "POST",
+          "status": 422,
+          "bytes": 54,
+          "durationMs": 0
+        },
+        {
+          "path": "/desk",
+          "method": "GET",
+          "status": 200,
+          "bytes": 870,
+          "durationMs": 1
+        },
+        {
+          "path": "/festival.css",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1144,
+          "durationMs": 0
+        },
+        {
+          "path": "/chunks/dashboard-59b2c258.js",
+          "method": "GET",
+          "status": 200,
+          "bytes": 9648,
+          "durationMs": 0
+        },
+        {
+          "path": "/api/program",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1358,
+          "durationMs": 1
+        },
+        {
+          "path": "/favicon.ico",
+          "method": "GET",
+          "status": 204,
+          "bytes": 0,
+          "durationMs": 1
+        },
+        {
+          "path": "/api/live",
+          "method": "GET",
+          "status": null,
+          "bytes": null,
+          "durationMs": null
+        },
+        {
+          "path": "/api/group/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 1335,
+          "durationMs": 2
+        },
+        {
+          "path": "/api/group",
+          "method": "POST",
+          "status": 200,
+          "bytes": 1284,
+          "durationMs": 5
+        }
+      ],
+      "live": {
+        "connections": 2,
+        "snapshots": 0,
+        "replayed": 0,
+        "changes": 2
+      },
+      "observed": {
+        "guestStopsBefore": [
+          "curator",
+          "hands"
+        ],
+        "itineraryBefore": {
+          "possible": "true",
+          "selected": "2",
+          "stopIds": [
+            "curator",
+            "hands"
+          ],
+          "stops": [
+            "09:30–10:12 交流展导览 · 交流展厅",
+            "10:50–12:15 抽纱刺绣现场实操 · 竞赛大厅"
+          ],
+          "issues": []
+        },
+        "singleProbes": [
+          {
+            "id": "tools",
+            "status": 422,
+            "error": "同一场馆时段冲突：curator / tools"
+          },
+          {
+            "id": "curator",
+            "status": 422,
+            "error": "同一场馆时段冲突：curator / tools"
+          }
+        ],
+        "preview": {
+          "ready": "true",
+          "valid": "true",
+          "stale": "false",
+          "slots": [
+            "第 1 项 · 抽纱工具演示（tools）变更后：演示庭院 10:30–11:06 → 交流展厅 09:30–10:12（正常，规模 60/80）该场馆最终同时段其他场次：传统纹样分享 11:25–12:10；交流展闭场导览 16:10–16:50",
+            "第 2 项 · 交流展导览（curator）变更后：交流展厅 09:30–10:12 → 演示庭院 10:30–11:06（正常，规模 45/110）"
+          ],
+          "issues": []
+        },
+        "guestVersion": "2",
+        "groupNotice": "整组调整 · 版本 2 · 2 场一起变化工具演示与交流展导览互换场馆时段抽纱工具演示（tools）09:30–10:12 · 交流展厅原安排：10:30–11:06 · 演示庭院交流展导览（curator）10:30–11:06 · 演示庭院原安排：09:30–10:12 · 交流展厅",
+        "groupItems": [
+          "tools",
+          "curator"
+        ],
+        "cardSlots": {
+          "curator": "10:30–11:06 · 演示庭院",
+          "tools": "09:30–10:12 · 交流展厅"
+        },
+        "stopsAfter": [
+          "curator",
+          "hands"
+        ],
+        "itineraryAfter": {
+          "possible": "false",
+          "selected": "2",
+          "stopIds": [
+            "curator",
+            "hands"
+          ],
+          "stops": [
+            "10:30–11:06 交流展导览 · 演示庭院",
+            "10:50–12:15 抽纱刺绣现场实操 · 竞赛大厅"
+          ],
+          "issues": [
+            {
+              "code": "overlap",
+              "text": "抽纱刺绣现场实操 · 开始前上一场尚未结束预留 -16 分钟，步行需 8 分钟移出计划"
+            }
+          ]
+        },
+        "probe": {
+          "mutations": 1,
+          "bodyVersions": [
+            "1",
+            "2"
+          ],
+          "cancellations": 0,
+          "snapshotCount": 2,
+          "snapshots": [
+            {
+              "version": "1",
+              "cards": [
+                {
+                  "id": "tools",
+                  "state": "scheduled",
+                  "time": "10:30–11:06 · 演示庭院",
+                  "cancelled": false,
+                  "group": ""
+                },
+                {
+                  "id": "curator",
+                  "state": "scheduled",
+                  "time": "09:30–10:12 · 交流展厅",
+                  "cancelled": false,
+                  "group": ""
+                },
+                {
+                  "id": "hands",
+                  "state": "scheduled",
+                  "time": "10:50–12:15 · 竞赛大厅",
+                  "cancelled": false,
+                  "group": ""
+                },
+                {
+                  "id": "patterns",
+                  "state": "scheduled",
+                  "time": "11:25–12:10 · 交流展厅",
+                  "cancelled": false,
+                  "group": ""
+                },
+                {
+                  "id": "opening",
+                  "state": "scheduled",
+                  "time": "08:30–09:10 · 竞赛大厅",
+                  "cancelled": false,
+                  "group": ""
+                }
+              ]
+            },
+            {
+              "version": "2",
+              "cards": [
+                {
+                  "id": "tools",
+                  "state": "scheduled",
+                  "time": "09:30–10:12 · 交流展厅",
+                  "cancelled": false,
+                  "group": "g2"
+                },
+                {
+                  "id": "curator",
+                  "state": "scheduled",
+                  "time": "10:30–11:06 · 演示庭院",
+                  "cancelled": false,
+                  "group": "g2"
+                },
+                {
+                  "id": "hands",
+                  "state": "scheduled",
+                  "time": "10:50–12:15 · 竞赛大厅",
+                  "cancelled": false,
+                  "group": ""
+                },
+                {
+                  "id": "patterns",
+                  "state": "scheduled",
+                  "time": "11:25–12:10 · 交流展厅",
+                  "cancelled": false,
+                  "group": ""
+                },
+                {
+                  "id": "opening",
+                  "state": "scheduled",
+                  "time": "08:30–09:10 · 竞赛大厅",
+                  "cancelled": false,
+                  "group": ""
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "restart": {
+        "pass": true,
+        "pageErrors": [],
+        "version": 2,
+        "groupReason": "工具演示与交流展导览互换场馆时段",
+        "replay": {
+          "id": 2,
+          "kind": "group",
+          "reason": "工具演示与交流展导览互换场馆时段",
+          "ids": [
+            "tools",
+            "curator"
+          ]
+        },
+        "noticeIncludesReason": true,
+        "slots": {
+          "tools": "09:30–10:12 · 交流展厅",
+          "curator": "10:30–11:06 · 演示庭院"
+        },
+        "requests": [
+          {
+            "path": "/",
+            "method": "GET",
+            "status": 200,
+            "bytes": 871,
+            "durationMs": 0
+          },
+          {
+            "path": "/festival.css",
+            "method": "GET",
+            "status": 200,
+            "bytes": 1144,
+            "durationMs": 1
+          },
+          {
+            "path": "/chunks/dashboard-59b2c258.js",
+            "method": "GET",
+            "status": 200,
+            "bytes": 9648,
+            "durationMs": 0
+          },
+          {
+            "path": "/api/program",
+            "method": "GET",
+            "status": 200,
+            "bytes": 2764,
+            "durationMs": 0
+          },
+          {
+            "path": "/favicon.ico",
+            "method": "GET",
+            "status": 204,
+            "bytes": 0,
+            "durationMs": 0
+          },
+          {
+            "path": "/api/live",
+            "method": "GET",
+            "status": null,
+            "bytes": null,
+            "durationMs": null
+          },
+          {
+            "path": "/api/live",
+            "method": "GET",
+            "status": null,
+            "bytes": null,
+            "durationMs": null
+          }
+        ],
+        "live": {
+          "connections": 2,
+          "snapshots": 0,
+          "replayed": 1,
+          "changes": 0
+        }
+      },
+      "error": null,
+      "pageErrors": [],
+      "pass": true
+    },
+    "swap-capacity": {
+      "flow": "swap-capacity",
+      "spec": {
+        "name": "group-swap-capacity",
+        "width": 560,
+        "height": 900,
+        "latency": 30,
+        "kbps": 8000,
+        "cpu": 2
+      },
+      "checks": [
+        {
+          "name": "观众计划在交换前可行",
+          "pass": true,
+          "detail": {
+            "possible": "true",
+            "selected": "2",
+            "stopIds": [
+              "opening",
+              "curator"
+            ],
+            "stops": [
+              "08:30–09:10 开场与规则介绍 · 竞赛大厅",
+              "09:30–10:12 交流展导览 · 交流展厅"
+            ],
+            "issues": []
+          }
+        },
+        {
+          "name": "试探性单移没有抬升版本",
+          "pass": true,
+          "detail": 1
+        },
+        {
+          "name": "提交前预览判定整组可发布",
+          "pass": true,
+          "detail": "false"
+        },
+        {
+          "name": "预览指出容量不足的具体项 hands",
+          "pass": true,
+          "detail": {
+            "code": "capacity",
+            "id": "hands",
+            "text": "第 1 项「抽纱刺绣现场实操」容量不允许：130 人超过「交流展厅」容量 80 人"
+          }
+        },
+        {
+          "name": "失败提交返回 422 且指出容量项",
+          "pass": true,
+          "detail": "422 :: 第 1 项「抽纱刺绣现场实操」容量不允许：130 人超过「交流展厅」容量 80 人"
+        },
+        {
+          "name": "整组被拒后服务端版本仍为 1",
+          "pass": true,
+          "detail": 1
+        },
+        {
+          "name": "观众页版本保持 1",
+          "pass": true,
+          "detail": "1"
+        },
+        {
+          "name": "观众页没有组合通知",
+          "pass": true,
+          "detail": 0
+        },
+        {
+          "name": "观众计划仍可行且选择不变",
+          "pass": true,
+          "detail": {
+            "stopIds": [
+              "opening",
+              "curator"
+            ],
+            "expected": [
+              "opening",
+              "curator"
+            ]
+          }
+        },
+        {
+          "name": "失败窗口观众 DOM 无任何更新",
+          "pass": true,
+          "detail": {
+            "mutations": 0,
+            "bodyVersions": [
+              "1"
+            ],
+            "snapshots": [
+              {
+                "version": "1",
+                "cards": [
+                  {
+                    "id": "tools",
+                    "state": "scheduled",
+                    "time": "10:30–11:06 · 演示庭院",
+                    "cancelled": false,
+                    "group": ""
+                  },
+                  {
+                    "id": "curator",
+                    "state": "scheduled",
+                    "time": "09:30–10:12 · 交流展厅",
+                    "cancelled": false,
+                    "group": ""
+                  },
+                  {
+                    "id": "hands",
+                    "state": "scheduled",
+                    "time": "10:50–12:15 · 竞赛大厅",
+                    "cancelled": false,
+                    "group": ""
+                  },
+                  {
+                    "id": "patterns",
+                    "state": "scheduled",
+                    "time": "11:25–12:10 · 交流展厅",
+                    "cancelled": false,
+                    "group": ""
+                  },
+                  {
+                    "id": "opening",
+                    "state": "scheduled",
+                    "time": "08:30–09:10 · 竞赛大厅",
+                    "cancelled": false,
+                    "group": ""
+                  }
+                ]
+              }
+            ],
+            "cancellations": [],
+            "resets": 1
+          }
+        },
+        {
+          "name": "失败不触发额外赛程重载（仅两个页面首屏各一次）",
+          "pass": true,
+          "detail": [
+            {
+              "status": 200
+            },
+            {
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "组发布请求以 422 结束且无成功组事件",
+          "pass": true,
+          "detail": {
+            "groupPosts": [
+              422
+            ],
+            "live": {
+              "connections": 0,
+              "snapshots": 0,
+              "replayed": 0,
+              "changes": 0
+            }
+          }
+        }
+      ],
+      "timing": {
+        "previewMs": 124,
+        "deskSubmitWallMs": 110,
+        "api": [
+          {
+            "name": "api/group/preview",
+            "duration": 38.4,
+            "start": 367.4,
+            "transfer": 2105,
+            "encoded": 1805,
+            "decoded": 1805,
+            "status": 200
+          },
+          {
+            "name": "api/group",
+            "duration": 37.2,
+            "start": 486.2,
+            "transfer": 624,
+            "encoded": 324,
+            "decoded": 324,
+            "status": 422
+          }
+        ]
+      },
+      "requests": [
+        {
+          "path": "/",
+          "method": "GET",
+          "status": 200,
+          "bytes": 871,
+          "durationMs": 0
+        },
+        {
+          "path": "/festival.css",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1144,
+          "durationMs": 0
+        },
+        {
+          "path": "/chunks/dashboard-59b2c258.js",
+          "method": "GET",
+          "status": 200,
+          "bytes": 9648,
+          "durationMs": 0
+        },
+        {
+          "path": "/api/program",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1358,
+          "durationMs": 0
+        },
+        {
+          "path": "/favicon.ico",
+          "method": "GET",
+          "status": 204,
+          "bytes": 0,
+          "durationMs": 0
+        },
+        {
+          "path": "/api/live",
+          "method": "GET",
+          "status": null,
+          "bytes": null,
+          "durationMs": null
+        },
+        {
+          "path": "/desk",
+          "method": "GET",
+          "status": 200,
+          "bytes": 870,
+          "durationMs": 0
+        },
+        {
+          "path": "/festival.css",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1144,
+          "durationMs": 1
+        },
+        {
+          "path": "/chunks/dashboard-59b2c258.js",
+          "method": "GET",
+          "status": 200,
+          "bytes": 9648,
+          "durationMs": 0
+        },
+        {
+          "path": "/api/program",
+          "method": "GET",
+          "status": 200,
+          "bytes": 1358,
+          "durationMs": 0
+        },
+        {
+          "path": "/favicon.ico",
+          "method": "GET",
+          "status": 204,
+          "bytes": 0,
+          "durationMs": 0
+        },
+        {
+          "path": "/api/live",
+          "method": "GET",
+          "status": null,
+          "bytes": null,
+          "durationMs": null
+        },
+        {
+          "path": "/api/group/preview",
+          "method": "POST",
+          "status": 200,
+          "bytes": 1805,
+          "durationMs": 2
+        },
+        {
+          "path": "/api/group",
+          "method": "POST",
+          "status": 422,
+          "bytes": 324,
+          "durationMs": 3
+        }
+      ],
+      "live": {
+        "connections": 2,
+        "snapshots": 0,
+        "replayed": 0,
+        "changes": 0
+      },
+      "observed": {
+        "guestStopsBefore": [
+          "opening",
+          "curator"
+        ],
+        "itineraryBefore": {
+          "possible": "true",
+          "selected": "2",
+          "stopIds": [
+            "opening",
+            "curator"
+          ],
+          "stops": [
+            "08:30–09:10 开场与规则介绍 · 竞赛大厅",
+            "09:30–10:12 交流展导览 · 交流展厅"
+          ],
+          "issues": []
+        },
+        "singleProbes": [],
+        "preview": {
+          "ready": "true",
+          "valid": "false",
+          "stale": "false",
+          "slots": [],
+          "issues": [
+            {
+              "code": "capacity",
+              "id": "hands",
+              "text": "第 1 项「抽纱刺绣现场实操」容量不允许：130 人超过「交流展厅」容量 80 人"
+            }
+          ]
+        },
+        "deskResult": "422 :: 第 1 项「抽纱刺绣现场实操」容量不允许：130 人超过「交流展厅」容量 80 人",
+        "failureProbe": {
+          "mutations": 0,
+          "cancellations": 0,
+          "bodyVersions": [
+            "1"
+          ]
+        },
+        "guestVersion": "1",
+        "itineraryAfter": {
+          "possible": "true",
+          "selected": "2",
+          "stopIds": [
+            "opening",
+            "curator"
+          ],
+          "stops": [
+            "08:30–09:10 开场与规则介绍 · 竞赛大厅",
+            "09:30–10:12 交流展导览 · 交流展厅"
+          ],
+          "issues": []
+        },
+        "groupNoticeCount": 0,
+        "programRequestCount": 2
+      },
+      "restart": null,
+      "error": null,
+      "pageErrors": [
+        "422 http://127.0.0.1:38091/api/group"
+      ],
+      "pass": true
+    }
+  },
+  "comparison": {
+    "summary": "成功交换：1 次预览 + 1 次原子组发布（v1→v2，2 个连接各收到 1 条组通知）；容量拒绝：1 次预览 + 1 次 422 组发布，无组通知、无额外赛程重载。",
+    "swap-ok": {
+      "deskSubmitWallMs": 111,
+      "propagationMs": 117,
+      "previewMs": 111,
+      "groupRequest": {
+        "name": "api/group",
+        "duration": 38,
+        "start": 464,
+        "transfer": 1584,
+        "encoded": 1284,
+        "decoded": 1284,
+        "status": 200
+      },
+      "liveChanges": 2,
+      "programRequests": 2
+    },
+    "swap-capacity": {
+      "deskSubmitWallMs": 110,
+      "propagationMs": null,
+      "previewMs": 124,
+      "groupRequest": {
+        "name": "api/group",
+        "duration": 37.2,
+        "start": 486.2,
+        "transfer": 624,
+        "encoded": 324,
+        "decoded": 324,
+        "status": 422
+      },
+      "liveChanges": 0,
+      "programRequests": 2
+    }
+  },
+  "pass": true
+}

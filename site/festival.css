@@ -21,4 +21,38 @@ article h2{font-size:1.15rem;margin:.4em 0}
 #tool{background:#fff;padding:1rem}
 #itinerary li{margin:.4rem 0}
 #itinerary [data-issue]{padding:.35rem;background:#f3e2e4}
+.dispatch-modes{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
+.mode-tab{background:#fff;color:#612845;border:1px solid #b9a3ad}
+.mode-tab.active,#group-submit{background:#6c3250;color:white}
+#group-desk form{display:grid;gap:.7rem;align-items:start}
+.group-hint{margin:0;color:#5b4150;background:#f7eef2;border-left:4px solid #6c3250;padding:.6rem .8rem;border-radius:.3rem}
+#group-rows{display:grid;gap:.7rem}
+.group-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.55rem;align-items:end;
+  background:#fbf7f4;border:1px solid #e4d4d7;border-radius:.4rem;padding:.7rem}
+.group-row .group-row-facts{grid-column:1/-1;margin:0;font-size:.86rem;color:#6c3250}
+.group-remove{justify-self:start}
+.group-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+#group-preview-result{border-top:1px dashed #d8c2ca;padding-top:.6rem;min-height:1.5rem}
+.group-preview-placeholder{margin:.2rem 0;color:#7a5a68;font-size:.92rem}
+#group-preview-result[data-valid=true]{border-color:#9bbf9b}
+.group-preview-head{margin:0 0 .5rem}
+.group-stale{color:#9a2b2b}
+.group-slot-list{list-style:none;margin:0 0 .6rem;padding:0;display:grid;gap:.45rem}
+.group-slot-list li{background:#fff;border:1px solid #e4d4d7;border-radius:.35rem;padding:.5rem .65rem}
+.group-slot-line{margin:.2rem 0 0}
+.group-roommates{margin:.2rem 0 0;font-size:.85rem;color:#6b5560}
+.group-issue-title{margin:.4rem 0;font-weight:700;color:#8c2f4d}
+.group-issue-list{margin:0;padding-left:1.2rem}
+.group-issue{color:#8c2f4d;background:#f6e3e7;border-radius:.3rem;padding:.35rem .5rem;margin:.25rem 0;list-style:disc}
+.group-issue-capacity{border-left:4px solid #b3402f}
+.group-issue-conflict{border-left:4px solid #b07a2f}
+.group-ok{color:#2f6b3f;font-weight:600}
+#group-result[data-state=published]{color:#2f6b3f;font-weight:700}
+#group-result[data-state=error]{color:#8c2f4d;font-weight:700}
+#program-updates .group-notice-items{margin:.4rem 0 0;padding-left:1.1rem;display:grid;gap:.25rem}
+#program-updates [data-group-item]{display:grid;gap:.1rem}
+.group-item-title{font-weight:700}
+.group-item-slot{font-size:.92rem}
+.group-item-from{font-size:.85rem;color:#7a5a68}
+.group-badge{color:#6c3250;font-size:.86rem;background:#f0dfe5;border-radius:.3rem;padding:.25rem .45rem;margin:.3rem 0}
 @media(max-width:520px){header{align-items:start;flex-direction:column}main{width:95%}form label{flex:1 0 40%}}

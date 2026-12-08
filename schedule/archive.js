@@ -23,10 +23,16 @@ async function replaceFile(filename,value) {
   }
 }
 
+function isGroupCommand(command) {
+  return Boolean(command && typeof command === 'object' &&
+    (Array.isArray(command.items) || Array.isArray(command.changes)));
+}
+
 function reproduce(rows,changes,historySize) {
   const board = createBoard(rows,historySize);
-  for (const event of changes) {
-    board.apply(event);
+  for (const command of changes) {
+    if (isGroupCommand(command)) board.applyGroup(command);
+    else board.apply(command);
   }
   return board;
 }
@@ -52,24 +58,37 @@ export async function openBoard(rows,{historySize,filename} = {}) {
   }
   const board = reproduce(rows,log,historySize);
   let pending = Promise.resolve();
+  function commit(command,publish) {
+    const result = pending.then(async () => {
+      if (log.length >= 1000) throw new ScheduleError(507,'历史存档已到容量边界');
+      // Re-validate against a shadow board rebuilt from the durable log so a
+      // corrupted or conflicting command can never reach the public board.
+      const shadow = reproduce(rows,log,historySize);
+      if (isGroupCommand(command)) shadow.applyGroup(command);
+      else shadow.apply(command);
+      const additions = [...log,command];
+      // Archive first (atomic temp file + fsync + rename); only then publish.
+      // If the archive write fails, the public board and its listeners stay
+      // untouched and the whole group is rejected.
+      await replaceFile(filename,{schema:1,foundation,log:additions,checksum:fingerprint(additions)});
+      const published = publish(command);
+      log = additions;
+      return published;
+    });
+    pending = result.then(() => {},() => {});
+    return result;
+  }
   return {
     snapshot:board.snapshot,
     subscribe:board.subscribe,
     updateFrom:board.updateFrom,
     apply(input) {
       const command = structuredClone(input);
-      const result = pending.then(async () => {
-        if (log.length >= 1000) throw new ScheduleError(507,'历史存档已到容量边界');
-        const shadow = reproduce(rows,log,historySize);
-        shadow.apply(command);
-        const additions = [...log,command];
-        await replaceFile(filename,{schema:1,foundation,log:additions,checksum:fingerprint(additions)});
-        const published = board.apply(command);
-        log = additions;
-        return published;
-      });
-      pending = result.then(() => {},() => {});
-      return result;
+      return commit(command,current => board.apply(current));
+    },
+    applyGroup(input) {
+      const command = structuredClone(input);
+      return commit(command,current => board.applyGroup(current));
     },
   };
 }

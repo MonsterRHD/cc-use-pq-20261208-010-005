@@ -6,6 +6,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {readBuild} from '../release/bundle.js';
 import {makeProgram} from './program.js';
 import {ScheduleError} from './board.js';
+import {previewGroup} from './group.js';
 import {openBoard} from './archive.js';
 import {calendar} from './calendar.js';
 import {connect} from './live.js';
@@ -73,11 +74,13 @@ export async function startVenue(directory,options={}) {
   const requests = [];
   const live = {connections:0,snapshots:0,replayed:0,changes:0};
   const server = http.createServer(async (request,response) => {
-    const entry = {path:null,method:request.method,status:null,bytes:null};
+    const entry = {path:null,method:request.method,status:null,bytes:null,
+      startedAt:Date.now(),durationMs:null};
     requests.push(entry);
     response.once('finish',() => {
       entry.status = response.statusCode;
       entry.bytes = Number(response.getHeader('content-length') ?? 0);
+      entry.durationMs = Date.now() - entry.startedAt;
     });
     response.once('close',() => {
       if (entry.status === null) entry.status = entry.path === '/api/live' ? 200 : 'interrupted';
@@ -106,7 +109,19 @@ export async function startVenue(directory,options={}) {
           send(response,200,asset[compressed],headers);
         }
       } else if (name === '/api/change' && request.method === 'POST') {
-        json(response,200,await board.apply(await readObject(request)));
+        const body = await readObject(request);
+        // A batch body (items/changes) is handled as one atomic group.
+        if (Array.isArray(body.items) || Array.isArray(body.changes)) {
+          json(response,200,await board.applyGroup(body));
+        } else {
+          json(response,200,await board.apply(body));
+        }
+      } else if ((name === '/api/group' || name === '/api/groups') && request.method === 'POST') {
+        json(response,200,await board.applyGroup(await readObject(request)));
+      } else if ((name === '/api/group/preview' || name === '/api/preview') && request.method === 'POST') {
+        const body = await readObject(request);
+        const snapshot = board.snapshot();
+        json(response,200,previewGroup(snapshot.rows,snapshot.version,body));
       } else if (name === '/api/calendar' && request.method === 'POST') {
         const input = await readObject(request);
         send(response,200,calendar(board.snapshot(),input),{
@@ -115,7 +130,11 @@ export async function startVenue(directory,options={}) {
       } else throw new ScheduleError(405,'请求不受支持');
     } catch (error) {
       if (response.headersSent) response.destroy();
-      else json(response,error.status ?? 500,{error:error.status ? error.message : '无法完成请求'});
+      else {
+        const payload = {error:error.status ? error.message : '无法完成请求'};
+        if (error.status && error.details?.issues) payload.issues = error.details.issues;
+        json(response,error.status ?? 500,payload);
+      }
     }
   });
   server.on('connection',socket => {

@@ -1,0 +1,47 @@
+整组交换验收报告
+两组流程均符合预期
+
+swap-ok PASS
+  PASS 观众计划在交换前可行
+  PASS 单独移动 tools 被拒绝
+  PASS 单独移动 curator 被拒绝
+  PASS 试探性单移没有抬升版本
+  PASS 提交前预览判定整组可发布
+  PASS 预览列出本组两个占用时段
+  PASS 公开卡片 curator 显示调整后位置时间
+  PASS 公开卡片 tools 显示调整后位置时间
+  PASS 观众计划按调整后顺序重判
+  PASS 观众衔接按新位置时间判定为重叠
+  PASS 公开页版本只前进到 2
+  PASS 组合通知同时列出两场与缘由
+  PASS 公开页面从未出现取消状态
+  PASS 没有半组更新（同一帧内两场都已是最终值）
+  PASS 版本属性序列只经过 1 到 2
+  PASS 重启+重连后取回同一组安排与原因
+  预览耗时 111ms；场务提交到结果 111ms；观众传播 117ms
+  实际请求 api/group/preview status=200 浏览器耗时 39.1ms 传输 1635B
+  实际请求 api/group status=200 浏览器耗时 38ms 传输 1584B
+  服务端请求 POST /api/group/preview 200 2ms 1335B；POST /api/group 200 5ms 1284B
+  实时计数 connections=2 changes=2 snapshots=0 replayed=0
+  重启/重连恢复 PASS v2 reason=工具演示与交流展导览互换场馆时段
+
+swap-capacity PASS
+  PASS 观众计划在交换前可行
+  PASS 试探性单移没有抬升版本
+  PASS 提交前预览判定整组可发布
+  PASS 预览指出容量不足的具体项 hands
+  PASS 失败提交返回 422 且指出容量项
+  PASS 整组被拒后服务端版本仍为 1
+  PASS 观众页版本保持 1
+  PASS 观众页没有组合通知
+  PASS 观众计划仍可行且选择不变
+  PASS 失败窗口观众 DOM 无任何更新
+  PASS 失败不触发额外赛程重载（仅两个页面首屏各一次）
+  PASS 组发布请求以 422 结束且无成功组事件
+  预览耗时 124ms；场务提交到结果 110ms；观众传播 无通知ms
+  实际请求 api/group/preview status=200 浏览器耗时 38.4ms 传输 2105B
+  实际请求 api/group status=422 浏览器耗时 37.2ms 传输 624B
+  服务端请求 POST /api/group/preview 200 2ms 1805B；POST /api/group 422 3ms 324B
+  实时计数 connections=2 changes=0 snapshots=0 replayed=0
+
+成功交换：1 次预览 + 1 次原子组发布（v1→v2，2 个连接各收到 1 条组通知）；容量拒绝：1 次预览 + 1 次 422 组发布，无组通知、无额外赛程重载。

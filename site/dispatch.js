@@ -1,5 +1,6 @@
 import {stages,clock,parseClock} from '../schedule/program.js';
 import {node,selector,labelled,post} from './dom.js';
+import {mountGroup} from './group-desk.js';
 
 export function mount(element,state) {
   const starting = state.get();
@@ -14,9 +15,23 @@ export function mount(element,state) {
   const submit = node('button','确认发布',{id:'dispatch-submit',type:'submit'});
   form.append(labelled('活动',selected),labelled('场馆',stage),labelled('开始',start),labelled('结束',end),
     labelled('对外状态',condition),labelled('变更原因',reason),submit);
-  element.replaceChildren(node('h2','场务发布'),form,status);
+  const singleHost = node('div','',{id:'single-desk'});
+  singleHost.append(form,status);
+
+  const modeBar = node('div','',{class:'dispatch-modes','role':'tablist','aria-label':'场务办理方式'});
+  const singleTab = node('button','单场调整 / 取消',{id:'mode-single',type:'button',
+    class:'mode-tab active','aria-pressed':'true'});
+  const groupTab = node('button','整组交换 · 联调（一起生效）',{id:'mode-group',type:'button',
+    class:'mode-tab','aria-pressed':'false'});
+  modeBar.append(singleTab,groupTab);
+
+  const groupHost = node('div','',{id:'dispatch-group-host',hidden:'hidden'});
+  element.replaceChildren(node('h2','场务发布'),modeBar,singleHost,groupHost);
+
   let version;
   let disposed = false;
+  let groupDispose = null;
+  let groupMounted = false;
   function reset() {
     const active = state.get();
     const row = active.rows.find(item => item.id === selected.value);
@@ -46,6 +61,26 @@ export function mount(element,state) {
       submit.disabled = false;
     }
   });
+
+  function showMode(mode) {
+    const isGroup = mode === 'group';
+    singleHost.hidden = isGroup;
+    groupHost.hidden = !isGroup;
+    singleTab.classList.toggle('active',!isGroup);
+    groupTab.classList.toggle('active',isGroup);
+    singleTab.setAttribute('aria-pressed',String(!isGroup));
+    groupTab.setAttribute('aria-pressed',String(isGroup));
+    if (isGroup && !groupMounted) {
+      groupMounted = true;
+      groupDispose = mountGroup(groupHost,state);
+    }
+  }
+  singleTab.addEventListener('click',() => showMode('single'));
+  groupTab.addEventListener('click',() => showMode('group'));
+
   reset();
-  return () => { disposed = true; };
+  return () => {
+    disposed = true;
+    groupDispose?.();
+  };
 }

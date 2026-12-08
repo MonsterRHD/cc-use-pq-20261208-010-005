@@ -5,6 +5,8 @@ import {startVenue} from './schedule/http.js';
 import {examine} from './checks/examine.js';
 import {defaults} from './checks/scenarios.js';
 import {headline,validateReport} from './checks/report.js';
+import {startChromium} from './checks/browser.js';
+import {runGroupAcceptance,headlineGroupReport} from './checks/groups.js';
 
 const {positionals,values} = parseArgs({allowPositionals:true,options:{
   mode:{type:'string'},output:{type:'string'},directory:{type:'string'},config:{type:'string'},
@@ -12,7 +14,7 @@ const {positionals,values} = parseArgs({allowPositionals:true,options:{
 }});
 
 async function main() {
-  if (positionals.length !== 1) throw new Error('请指定 build、serve、accept 或 report');
+  if (positionals.length !== 1) throw new Error('请指定 build、serve、accept、groups 或 report');
   const [command] = positionals;
   const input = values.config ? JSON.parse(await readFile(values.config,'utf8')) : {};
   if (command === 'build') {
@@ -31,6 +33,18 @@ async function main() {
     console.log(headline(result.report));
     console.log(result.directory);
     if (!result.report.pass) process.exitCode = 2;
+  } else if (command === 'groups') {
+    const directory = values.directory ?? 'dist/group-split';
+    await build(directory,values.mode ?? 'split');
+    const browser = await startChromium();
+    try {
+      const result = await runGroupAcceptance({directory,output:values.output ?? 'reports',browser});
+      console.log(headlineGroupReport(result.report));
+      console.log(result.directory);
+      if (!result.report.pass) process.exitCode = 2;
+    } finally {
+      await browser.close();
+    }
   } else if (command === 'report') {
     const report = JSON.parse(await readFile(values.report,'utf8'));
     validateReport(report);
